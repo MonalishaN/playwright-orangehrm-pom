@@ -12,6 +12,11 @@
 
 End-to-End Automation Framework for OrangeHRM using Playwright + TypeScript with Page Object Model, Fixtures, API Testing & HTML Reporting.
 
+# Playwright Automation - DemoQA
+
+End-to-end automation for [DemoQA](https://demoqa.com) using Playwright + TypeScript + Page Object Model (POM).
+
+
 **Application Under Test:** https://opensource-demo.orangehrmlive.com
  
 - 🛠️ Tech Stack & Best Practices:
@@ -71,7 +76,13 @@ Each web page gets its own Page Object class that encapsulates:
 │       ├── LoginPage.ts     # TutorialNinja Login
 │       ├── SearchPage.ts    # Search & Product
 │       └── CartPage.ts      # Cart verification
-├── tests/
+│         │
+│         │── DemoQAPage/
+│          └── DemoQAPage.tss/
+├── tests
+│       ├── demoqa/
+│   │      └── demoqa.spec.ts     # 8 DemoQA test cases
+│
 │   ├── api/
 │   │   ├── api-product.spec.ts        # 1 API test
 │   │   └── day5-extra-tests.spec.ts   # 5 API tests
@@ -120,6 +131,18 @@ npm run test:e2e        # playwright test
 npm run test:headed     # playwright test --headed
 npm run test:ui         # playwright test --ui
 
+## Test Cases Covered - DemoQA
+
+| # | Test Case | Description |
+| --- | --- | --- |
+| 1 | Fill Text Box | Fill Full Name, Email, Current & Permanent Address, verify output |
+| 2 | Select Home Checkbox | Expand tree, check Home checkbox using `getByRole` |
+| 3 | Radio Button - Select Yes | Select Yes radio, verify "You have selected Yes" |
+| 4 | Add New Record in Web Tables | Add new user via registration form, verify in table |
+| 5 | Double Click Button | Double click, verify "You have done a double click" |
+| 6 | Right Click Button | Right-click, verify "You have done a right click" |
+| 7 | Click Link Opens New Tab | Click Home link, verify new tab opens |
+| 8 | Validate Broken Link | Click broken link, verify 500 status / broken image |
 
 
 ### 🔥 Live Demo Results
@@ -144,6 +167,17 @@ Preconditions:
 
 Test Steps and Expected Results
 
+OpenCart Test Scenarios
+1. OpenCart E2E Test
+File: opencart-e2e.spec.ts
+This test covers the end-to-end OpenCart workflow using the Page Object Model.
+Test activities include:
+Customer registration
+User login
+Product search
+Adding products to the shopping cart
+Verifying relevant application results
+
 Step| Test Steps| Expected Result
 1| Open the OpenCart demo website.| Homepage should load successfully.
 2| Navigate to My Account → Register.| Registration page should be displayed.
@@ -157,6 +191,26 @@ Step| Test Steps| Expected Result
 10| Open Shopping Cart.| MacBook should be displayed in the cart.
 11| Verify product details.| Product name, quantity, and price should be displayed.
 12| Click Checkout.| The checkout page should be displayed.
+
+2. OpenCart Registration, Login and Product Purchase Flow
+
+File: opencart-registration-login-purchase.spec.ts
+This test covers the registration, login, and product purchase workflow using the Page Object Model.
+Test activities include:
+1. Creating a new customer account using test data
+2. Logging in with the registered account
+3. Searching for a product
+4. Opening product details
+5. Adding the product to the cart
+6. Verifying the expected results
+7. Both test files use separate test data and are maintained as separate test scenarios.
+Page Object Model (POM)
+The project uses separate page classes to maintain locators and actions.
+RegisterPage: Handles customer registration.
+LoginPage: Handles customer login and logout.
+SearchPage: Handles product searching.
+CartPage: Handles shopping cart operations.
+The test files call the methods from these page classes instead of repeating the same locators and actions.
 
 
 #### 2. OrangeHRM - POM
