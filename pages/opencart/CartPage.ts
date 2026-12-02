@@ -4,8 +4,7 @@ export class CartPage {
   constructor(private readonly page: Page) {}
 
   async openCart(): Promise<void> {
-    await this.page.locator('#cart').click();
-    await this.page.getByRole('link', { name: /view cart/i }).click();
+    await this.page.locator('.alert-success a[href*="checkout/cart"]').click();
 
     await expect(
       this.page.getByRole('heading', { name: /shopping cart/i }),

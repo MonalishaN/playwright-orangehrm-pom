@@ -25,4 +25,8 @@ export class SearchPage {
       this.page.getByRole('heading', { name: new RegExp(productName, 'i') }),
     ).toBeVisible({ timeout: 15000 });
   }
+
+  async addProductToCart(): Promise<void> {
+    await this.page.locator('#button-cart').click();
+  }
 }

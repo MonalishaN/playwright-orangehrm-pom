@@ -4,7 +4,10 @@ export class LoginPage {
   constructor(private page: Page) {}
 
   async open() {
-    await this.page.goto('https://tutorialsninja.com/demo/index.php?route=account/login');
+    await this.page.goto('https://tutorialsninja.com/demo/index.php?route=account/login', {
+      waitUntil: 'domcontentloaded',
+      timeout: 60000,
+    });
     await this.page.waitForLoadState('domcontentloaded');
   }
 
@@ -15,7 +18,10 @@ export class LoginPage {
   }
 
   async logout() {
-    await this.page.goto('https://tutorialsninja.com/demo/index.php?route=account/logout');
+    await this.page.goto('https://tutorialsninja.com/demo/index.php?route=account/logout', {
+      waitUntil: 'domcontentloaded',
+      timeout: 60000,
+    });
     await this.page.waitForLoadState('domcontentloaded');
   }
 }

@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/base.fixture';
 
 test.setTimeout(120000);
 
-test('OpenCart e2e registration, login and product purchase flow', async ({
+test('OpenCart registration, login, and purchase flow', async ({
   page,
   opencartRegisterPage,
   opencartLoginPage,
@@ -14,7 +14,6 @@ test('OpenCart e2e registration, login and product purchase flow', async ({
   const firstName = 'Test';
   const lastName = `User${timestamp}`;
   const password = 'Test@12345';
-  const productName = 'MacBook';
 
   await opencartRegisterPage.open();
   await opencartRegisterPage.registerCustomer(
@@ -27,27 +26,27 @@ test('OpenCart e2e registration, login and product purchase flow', async ({
   await expect(page.getByText('Your Account Has Been Created!')).toBeVisible();
 
   await opencartLoginPage.logout();
-  await expect(page.getByRole('link', { name: /login/i }).first()).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /account logout/i }),
+  ).toBeVisible();
 
+  await opencartLoginPage.open();
   await opencartLoginPage.login(email, password);
   await expect(
-    page.locator('#content').getByRole('heading', { name: /my account/i }),
+    page.locator('#content').getByRole('heading', { name: /my account/i, exact: true }),
   ).toBeVisible();
 
-  await opencartSearchPage.searchForProduct(productName);
-  await opencartSearchPage.openFirstProduct(productName);
-
+  await opencartSearchPage.searchForProduct('MacBook');
+  await opencartSearchPage.openFirstProduct('MacBook');
   await expect(
-    page.getByRole('heading', { name: new RegExp(productName, 'i') }),
+    page.getByRole('heading', { name: 'MacBook', exact: true }),
   ).toBeVisible();
 
-  const addToCartButton = page
-    .getByRole('button', { name: /add to cart/i })
-    .first();
-  await addToCartButton.click();
-
-  await expect(page.getByText(/success: you have added/i)).toBeVisible();
+  await opencartSearchPage.addProductToCart();
+  await expect(page.locator('.alert-success')).toContainText(
+    'Success: You have added MacBook to your shopping cart!',
+  );
 
   await opencartCartPage.openCart();
-  await opencartCartPage.verifyProductInCart(productName);
+  await opencartCartPage.verifyProductInCart('MacBook');
 });
