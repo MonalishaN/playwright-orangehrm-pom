@@ -8,6 +8,27 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![E2E PASS](https://img.shields.io/badge/OpenCart%20E2E-1%20PASSED-brightgreen?style=for-the-badge)
 
+## Playwright Automation - DemoQA
+
+End-to-end automation for DemoQA: https://demoqa.com/ Using Playwright + TypeScript with Page Object Model (POM).
+
+### Test Cases Covered - DemoQA (8 Tests)
+
+| # | Test Case |
+| --- | --- |
+| 1 | Fill Text Box - Fill Name, Email, Address, verify output |
+| 2 | Select Home Checkbox - Expand tree, check Home via `getByRole` |
+| 3 | Radio Button - Select Yes, verify "You have selected Yes" |
+| 4 | Add New Record in Web Tables - Add user, verify in table |
+| 5 | Double Click Button - Verify "You have done a double click" |
+| 6 | Right Click Button - Verify "You have done a right click" |
+| 7 | Click Link Opens New Tab - Verify new tab opens |
+| 8 | Validate Broken Link - Verify broken link handling |
+
+**Run DemoQA only:**
+```powershell
+npx playwright test tests/demoqa/demoqa.spec.ts --workers=1
+
 # Playwright  Automation -OpenCart 
  
 End-to-end automation for Demo Site: `https://tutorialsninja.com/demo/`. Using Playwright + TypeScript + Page Object Model (POM).
