@@ -8,7 +8,12 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![E2E PASS](https://img.shields.io/badge/OpenCart%20E2E-1%20PASSED-brightgreen?style=for-the-badge)
 
-# Playwright OrangeHRM - POM Framework
+# Playwright  Automation -OpenCart 
+ 
+End-to-end automation for Demo Site: `https://tutorialsninja.com/demo/`. Using Playwright + TypeScript + Page Object Model (POM).
+
+
+# Playwright  Automation -OrangeHRM  
 
 End-to-End Automation Framework for OrangeHRM using Playwright + TypeScript with Page Object Model, Fixtures, API Testing & HTML Reporting.
 
