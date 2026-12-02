@@ -124,7 +124,7 @@ npm run test:ui         # playwright test --ui
 
 ### 🔥 Live Demo Results
 
-**OpenCart E2E - 11 Steps: ✅ PASSED (58.7s)**
+**OpenCart E2E - 12 Steps: ✅ PASSED (58.7s)**
 **GitHub:** https://github.com/MonalishaN/playwright-orangehrm-pom
 
 ✓ OpenCart e2e registration, login, and product purchase flow (48.8s)
@@ -133,19 +133,31 @@ Demo Site: `https://tutorialsninja.com/demo/` (Cloudflare-free clone of OpenCart
 
 ### ✅ What is Automated?
 
-#### 1. OpenCart - Complete User Journey (11 Steps)
-This is the main E2E that passes 100%:
-1.  Open `https://tutorialsninja.com/demo/`
-2.  Navigate to Register `index.php?route=account/register`
-3.  Register with **unique email** `test+timestamp@demo.com` + `Test@12345`
-4.  Verify `Your Account Has Been Created!`
-5.  Log out
-6.  Log in again with the same credentials
-7.  Verify My Account dashboard
-8.  Search `MacBook` from the header
-9.  Open the first product and verify the product page
-10. Add to Cart & verify success alert `Success: You have added...`
-11. Open the cart and verify the product name, Quantity, Unit Price, and total
+Test Scenario: Verify the complete customer registration, login, product search, add-to-cart and checkout navigation flow.
+
+Preconditions:
+
+- Application is accessible.
+- Browser is installed.
+- Unique test email is available.
+- Test password is configured securely.
+
+Test Steps and Expected Results
+
+Step| Test Steps| Expected Result
+1| Open the OpenCart demo website.| Homepage should load successfully.
+2| Navigate to My Account → Register.| Registration page should be displayed.
+3| Enter customer details.| All details should be accepted.
+4| Accept the Privacy Policy and submit registration.| Account should be created successfully.
+5| Log out from the registered account.| Account should be logged out.
+6| Log in using registered credentials.| My Account page should be displayed.
+7| Search for MacBook.| Matching product should be displayed.
+8| Open MacBook product details.| Product details should be displayed.
+9| Click Add to Cart.| Success message should be displayed.
+10| Open Shopping Cart.| MacBook should be displayed in the cart.
+11| Verify product details.| Product name, quantity, and price should be displayed.
+12| Click Checkout.| The checkout page should be displayed.
+
 
 #### 2. OrangeHRM - POM
 - LoginPage, PIMPage, DashboardPage
@@ -270,26 +282,22 @@ Steps:
 Test 11: ecommerce/opencart-e2e.spec.ts — Full E2E (POM + Fixtures)
 Test: Register → Logout → Login → Search MacBook → Add to Cart → Verify Cart
 Steps:
-1. Generate dynamic test data: typescript   const timestamp = Date.now();
-   const email = `test+${timestamp}@gmail.com`;
-   const firstName = 'Test';
-   const lastName = `User${timestamp}`;
-   const password = 'Test@12345';
-   const productName = 'MacBook';
-2. Open Register page — await opencartRegisterPage.open()
-3. Register customer — await opencartRegisterPage.registerCustomer(firstName, lastName, email, password)
-4. Verify Your Account Has Been Created! text is visible
-5. Logout — await opencartLoginPage.logout()
-6. Verify Login link is visible — page.getByRole('link', { name: /login/i }).first()
-7. Login with the same email/password — await opencartLoginPage.login(email, password)
-8. Verify My Account heading is visible — page.locator('#content').getByRole('heading', { name: /my account/i })
-9. Search for product — await opencartSearchPage.searchForProduct(productName) // 'MacBook'
-10. Open first product — await opencartSearchPage.openFirstProduct(productName)
-11.Verify product heading is visible — page.getByRole('heading', { name: new RegExp(productName, 'i') })
-12. Click Add to Cart button — page.getByRole('button', { name: /add to cart/i }).first()
-13.Verify success message — page.getByText(/success: you have added/i) is visible
-14. Open Cart — await opencartCartPage.openCart()
-15. Verify product in cart — await opencartCartPage.verifyProductIn
+ 
+
+Step| Test Steps| Expected Result
+1| Open the OpenCart demo website.| Homepage should load successfully.
+2| Navigate to My Account → Register.| Registration page should be displayed.
+3| Enter customer details.| All details should be accepted.
+4| Accept Privacy Policy and submit registration.| Account should be created successfully.
+5| Log out from the registered account.| Account should be logged out.
+6| Log in using registered credentials.| My Account page should be displayed.
+7| Search for MacBook.| Matching product should be displayed.
+8| Open MacBook product details.| Product details should be displayed.
+9| Click Add to Cart.| Success message should be displayed.
+10| Open Shopping Cart.| MacBook should be displayed in the cart.
+11| Verify product details.| Product name, quantity and price should be displayed.
+12| Click Checkout.| Checkout page should be displayed.
+
 
 Note: This test uses Fixtures from base.fixture.ts — opencartRegisterPage, opencartLoginPage, opencartSearchPage, opencartCartPage are injected, not created with new Page().
 
