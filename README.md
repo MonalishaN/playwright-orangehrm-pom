@@ -6,7 +6,7 @@
 
 ![Playwright](https://img.shields.io/badge/Playwright-45ba4b?style=for-the-badge&logo=Playwright&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![E2E PASS](https://img.shields.io/badge/OpenCart%20E2E-1%20PASSED-brightgreen?style=for-the-badge)
+![E2E PASS](https://img.shields.io/badge/OpenCart%20E2E-10%20PASSED-brightgreen?style=for-the-badge)
 
 ## Playwright Automation - DemoQA
 
