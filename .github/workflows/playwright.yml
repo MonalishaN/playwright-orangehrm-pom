@@ -23,7 +23,7 @@ jobs:
       run: npx playwright install --with-deps chromium
 
     - name: Run Playwright tests
-    run: npx playwright test --grep-invert "flipkart|api"
+      run: npx playwright test --grep-invert "flipkart|api"
 
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
