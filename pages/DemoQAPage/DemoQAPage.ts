@@ -1,7 +1,7 @@
 import {  Page, expect } from '@playwright/test';
 export class DemoQAPage {
   constructor(private page: Page) {}
-  // --- Text Box ---
+  // --- Text Box ---`
     async fillTextBox(fullName: string, email: string, currentAddress: string, permanentAddress: string) {
      await this.page.goto('https://demoqa.com/text-box');
      await this.page.locator('#userName').fill(fullName);
@@ -22,7 +22,7 @@ export class DemoQAPage {
     await this.page.locator('#yesRadio').click();
   }
     // --- Alerts ---
-    async handleSimpleAlerts(){
+    async handleSimpleAlerts(){ 
         await this.page.goto('https://demoqa.com/alerts');
         this.page.once('dialog', async dialog => {
       await dialog.accept();
