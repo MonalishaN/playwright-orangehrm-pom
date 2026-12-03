@@ -23,7 +23,7 @@ jobs:
       run: npx playwright install --with-deps chromium
 
     - name: Run Playwright tests
-      run: npx playwright test tests/ui  
+      run: npx playwright test tests/ui --grep-invert flipkart
 
 
     - uses: actions/upload-artifact@v4

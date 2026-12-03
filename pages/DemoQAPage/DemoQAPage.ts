@@ -69,4 +69,4 @@ export class DemoQAPage {
     await this.page.getByText('Delhi', { exact: true }).click();
     await this.page.locator('#submit').click();
   }
-}
+} 
