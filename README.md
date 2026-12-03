@@ -177,7 +177,7 @@ npm run test:ui         # playwright test --ui
 **GitHub:** https://github.com/MonalishaN/playwright-orangehrm-pom
 
 ✓ OpenCart e2e registration, login, and product purchase flow (48.8s)
-1 passed
+10 passed
 Demo Site: `https://tutorialsninja.com/demo/` (Cloudflare-free clone of OpenCart, stable for automation)
 
 ### ✅ What is Automated?
