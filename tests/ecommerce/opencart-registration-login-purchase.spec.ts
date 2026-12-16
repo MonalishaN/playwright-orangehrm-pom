@@ -7,7 +7,7 @@ test('OpenCart - Registration, Login and Product Purchase Flow', async ({
   opencartSearchPage,
   opencartCartPage,
 }) => {
-  test.setTimeout(120000);
+  test.setTimeout(180000);
 
   // Test data
   const firstName = 'Test';
@@ -63,11 +63,10 @@ test('OpenCart - Registration, Login and Product Purchase Flow', async ({
   await opencartSearchPage.addProductToCart();
 
   // STEP 10: Verify success message
-  await expect(page.locator('.alert-success')).toContainText(
+  await expect(page.locator('.alert-success').filter({ hasText: 'Success' })).toContainText(
   'Success: You have added MacBook to your shopping cart!',
   { timeout: 30000 }
 );
-
   // STEP 11: Open shopping cart
   await opencartCartPage.openCart();
 

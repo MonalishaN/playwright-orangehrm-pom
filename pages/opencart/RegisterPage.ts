@@ -1,14 +1,31 @@
- import { Page } from '@playwright/test';
+ import { expect ,Page } from '@playwright/test';
 
 export class RegisterPage {
   constructor(private page: Page) {}
 
   async open() {
-    await this.page.goto('https://tutorialsninja.com/demo/index.php?route=account/register', {
-      waitUntil: 'domcontentloaded',
-      timeout: 60000,
-    });
-    await this.page.waitForLoadState('domcontentloaded');
+    const registerUrl =
+      'https://tutorialsninja.com/demo/index.php?route=account/register';
+
+    await this.navigateWithRetry(registerUrl);
+    await expect(this.page.locator('#input-firstname')).toBeVisible({ timeout: 30000 });
+  }
+
+  private async navigateWithRetry(url: string): Promise<void> {
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      try {
+        await this.page.goto(url, {
+          waitUntil: 'domcontentloaded',
+          timeout: 60000,
+        });
+        return;
+      } catch (error) {
+        if (attempt === 2) {
+          throw error;
+        }
+        await this.page.waitForTimeout(1000);
+      }
+    }
   }
 
   async registerCustomer(

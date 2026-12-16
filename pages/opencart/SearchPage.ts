@@ -27,6 +27,10 @@ export class SearchPage {
   }
 
   async addProductToCart(): Promise<void> {
-    await this.page.locator('#button-cart').click();
-  }
+  const addBtn = this.page.locator('#button-cart');
+  await addBtn.scrollIntoViewIfNeeded();
+  await expect(addBtn).toBeVisible({ timeout: 30000 });
+  await expect(addBtn).toBeEnabled({ timeout: 30000 });
+  await addBtn.click();
+}
 }
