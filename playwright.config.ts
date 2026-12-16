@@ -34,6 +34,10 @@ export default defineConfig({
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    
+    screenshot: 'on',
+    video: 'on',
+ 
   },
 
   /* Configure projects for major browsers */
@@ -43,6 +47,9 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
   ],
+
+  /* Folder for test artifacts such as screenshots, videos, traces, etc. */
+  
 
   /* Run your local dev server before starting the tests */
   // webServer: {

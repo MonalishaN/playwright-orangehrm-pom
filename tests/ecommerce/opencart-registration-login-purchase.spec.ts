@@ -13,7 +13,7 @@ test('OpenCart - Registration, Login and Product Purchase Flow', async ({
   const firstName = 'Test';
   const lastName = 'Customer';
   const email = `testuser${Date.now()}@example.com`;
-  const telephone = '9000000000';
+  const telephone = '9876543210';
   const password = 'Test@12345';
 
   // STEP 1-3: Open registration and register the customer

@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/base.fixture';
 
 test.setTimeout(120000);
 
-test('OpenCart registration, login, and purchase flow', async ({
+test('OpenCart e2e purchase flow', async ({
   page,
   opencartRegisterPage,
   opencartLoginPage,
