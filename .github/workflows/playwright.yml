@@ -22,8 +22,8 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps chromium
 
-    - name: npx playwright test tests/ecommerce tests/three-users-login.spec.ts
-      run: npx playwright test --grep-invert "flipkart|api|demoqa|opencart"
+    - name: Run ecommerce + three-users tests
+      run: npx playwright test tests/ecommerce tests/three-users-login.spec.ts
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
