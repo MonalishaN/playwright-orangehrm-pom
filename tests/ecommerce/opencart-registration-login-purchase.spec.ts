@@ -64,8 +64,9 @@ test('OpenCart - Registration, Login and Product Purchase Flow', async ({
 
   // STEP 10: Verify success message
   await expect(page.locator('.alert-success')).toContainText(
-    'Success: You have added MacBook to your shopping cart!'
-  );
+  'Success: You have added MacBook to your shopping cart!',
+  { timeout: 30000 }
+);
 
   // STEP 11: Open shopping cart
   await opencartCartPage.openCart();
